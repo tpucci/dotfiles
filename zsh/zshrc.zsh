@@ -1,44 +1,43 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
+# Powerlevel10k instant prompt. Keep at the top; nothing that prints output above it.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+ZDOT=~/.dotfiles/zsh
 export ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
-source ~/.zsh_plugins.sh # Load zsh plugins
+[[ -d $ZSH_CACHE_DIR ]] || mkdir -p $ZSH_CACHE_DIR
 
-source ~/.dotfiles/zsh/env.zsh
+# Source the output of `cmd args...`, regenerated only when the binary changes.
+# Avoids forking slow `x init zsh` / `x completion zsh` on every shell start.
+_evalcache() {
+  local name=$1 bin=${commands[$2]} f=$ZSH_CACHE_DIR/eval-$1.zsh
+  [[ -n $bin ]] || return 0
+  if [[ ! -s $f || $bin -nt $f ]]; then
+    "${@:2}" >| $f 2>/dev/null || { rm -f $f; return 0 }
+  fi
+  source $f
+}
 
-source ~/.dotfiles/zsh/options.zsh
-source ~/.dotfiles/zsh/functions/functions.zsh
-source ~/.dotfiles/zsh/functions/fzf-functions.zsh
-source ~/.dotfiles/zsh/functions/git-functions.zsh
-source ~/.dotfiles/zsh/functions/fzf-docker-kubetcl.zsh
-source ~/.dotfiles/zsh/alias.zsh
-source ~/.dotfiles/zsh/private.zsh
+source $ZDOT/env.zsh
+source $ZDOT/options.zsh
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+# Plugins (antidote). Static bundle, rebuilt only when plugins.txt changes. `uz` updates.
+if [[ ! -s ~/.zsh_plugins.zsh || $ZDOT/plugins.txt -nt ~/.zsh_plugins.zsh ]]; then
+  source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
+  antidote bundle <$ZDOT/plugins.txt >|~/.zsh_plugins.zsh
+fi
+source ~/.zsh_plugins.zsh # compinit runs inside, see completion.zsh
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+_evalcache fzf fzf --zsh
+_evalcache zoxide zoxide init zsh
+_evalcache direnv direnv hook zsh
+_evalcache mole mole completion zsh
+_evalcache ship ship completion zsh
 
-# Fix asdf loading on non interactive terminals
-# See https://github.com/expo/expo/issues/17853#issuecomment-1426960576
-eval "$(/opt/homebrew/bin/brew shellenv)"
+source $ZDOT/functions.zsh
+source $ZDOT/alias.zsh
+source $ZDOT/private.zsh
 
-# Fix asdf autocompletion
-# See https://github.com/asdf-vm/asdf/issues/2035#issuecomment-2747087158
-autoload -Uz _asdf && compdef _asdf asdf
-
-
-## [Completion]
-## Completion scripts setup. Remove the following line to uninstall
-[[ -f /Users/thomaspucci/.dart-cli-completion/zsh-config.zsh ]] && . /Users/thomaspucci/.dart-cli-completion/zsh-config.zsh || true
-## [/Completion]
-
-# Hook direnv
-eval "$(direnv hook zsh)"
-
-# zsh_codex
-bindkey '^X' create_completion
+[[ -f ~/.dart-cli-completion/zsh-config.zsh ]] && source ~/.dart-cli-completion/zsh-config.zsh
+[[ -e ~/.iterm2_shell_integration.zsh ]] && source ~/.iterm2_shell_integration.zsh
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh

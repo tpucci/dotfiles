@@ -12,19 +12,13 @@
     ~/.zshrc: zsh/zshrc.zsh
     # Karabiner
     ~/.config/karabiner/karabiner.json: karabiner/karabiner.json
-    # Amethyst
-    ~/.amethyst: amethyst/.amethyst.json
     # VS Code
     ~/Library/Application Support/Code/User/settings.json: vscode/settings.json
     ~/Library/Application Support/Code/User/keybindings.json: vscode/keybindings.json
     ~/Library/Application Support/Code/User/snippets: vscode/snippets
-    # Android Studio / IntelliJ
-    ~/Library/Application Support/Google/*/keymaps/dotfiles_keymap.xml: intellij/dotfiles_keymap.xml
-    ~/Library/Application Support/Jetbrains/*/keymaps/dotfiles_keymap.xml: intellij/dotfiles_keymap.xml
     # Git
     ~/.gitconfig: git/gitconfig
-    # zsh_codex
-    ~/.config/zsh_codex.ini: zsh/plugins/zsh_codex.ini
 
 - shell:
     - [git submodule update --init --recursive, Installing submodules]
+    - [intellij/link-keymap.sh, Linking IntelliJ keymap]
