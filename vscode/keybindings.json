@@ -306,5 +306,14 @@
     "key": "cmd+y",
     "command": "-chatEditor.action.acceptHunk",
     "when": "chatEdits.hasEditorModifications && editorFocus && !chatEdits.isCurrentlyBeingModified || chatEdits.hasEditorModifications && notebookCellListFocused && !chatEdits.isCurrentlyBeingModified"
+  },
+  {
+    "key": "alt+f6",
+    "command": "editor.action.quickFix",
+    "when": "editorHasCodeActionsProvider && !editorReadonly"
+  },
+  {
+    "key": "shift+cmd+2",
+    "command": "references-view.tree.focus"
   }
 ]

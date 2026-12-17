@@ -78,6 +78,9 @@
   "[ruby]": {
     "editor.defaultFormatter": "Shopify.ruby-lsp"
   },
+  "dart.env": {
+    "GIT_CONFIG_COUNT": "0"
+  },
   "dart.runPubGetOnPubspecChanges": "prompt",
   "chat.agent.enabled": true,
   "debug.internalConsoleOptions": "openOnSessionStart",
@@ -208,7 +211,9 @@
   },
   "workbench.editor.showTabs": "multiple",
   "workbench.editorAssociations": {
-    "*.ipynb": "jupyter.notebook.ipynb"
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.ipynb": "jupyter.notebook.ipynb",
+    "*.md": "vscode.markdown.editor"
   },
   "workbench.iconTheme": "vscode-icons",
   "workbench.startupEditor": "newUntitledFile",
@@ -239,8 +244,8 @@
     },
     "textMateRules": []
   },
-  "dart.debugExternalPackageLibraries": false,
-  "dart.debugSdkLibraries": false,
+  "dart.debugExternalPackageLibraries": true,
+  "dart.debugSdkLibraries": true,
   "git.openRepositoryInParentFolders": "always",
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -288,7 +293,7 @@
   "terminal.integrated.enableVisualBell": true,
   "editor.accessibilitySupport": "off",
   "github.copilot.editor.enableAutoCompletions": true,
-  "workbench.colorTheme": "Default Light+",
+  "workbench.colorTheme": "Dark+",
   "dotenv.enableAutocloaking": false,
   "[rust]": {
     "editor.defaultFormatter": "rust-lang.rust-analyzer"
@@ -325,6 +330,7 @@
   },
   "dart.devToolsLocation": {
     "default": "active",
+    "inspector": "beside"
   },
   "github.copilot.nextEditSuggestions.enabled": false,
   "chat.commandCenter.enabled": false,
@@ -343,9 +349,20 @@
     "editor.defaultFormatter": "redhat.vscode-yaml"
   },
   "git.blame.editorDecoration.enabled": true,
-  "git.blame.statusBarItem.enabled": true,
+  "git.blame.statusBarItem.enabled": false,
   "chat.mcp.gallery.enabled": true,
   "docker.extension.enableComposeLanguageServer": false,
   "docker.extension.dockerEngineAvailabilityPrompt": false,
-  "claudeCode.preferredLocation": "sidebar"
+  "claudeCode.preferredLocation": "sidebar",
+  "editor.aiStats.enabled": false,
+  "git.ignoreMissingGitWarning": true,
+  "workbench.browser.openLocalhostLinks": false,
+  "workbench.browser.showInTitleBar": false,
+  "terminal.integrated.initialHint": false,
+  "chat.tools.terminal.autoApprove": {
+    "git rev-list": true
+  },
+  "git.ignoreRebaseWarning": true,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "workbench.experimental.modernUI": false,
 }
