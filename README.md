@@ -1,11 +1,11 @@
-# Foreword
+# Dotfiles
 
-My dotfiles were inspired by several other's, and mostly by [Nikita Voloboev's](https://github.com/nikitavoloboev/dotfiles)
+macOS dotfiles (zsh + antidote/p10k/zoxide, git, VS Code, Karabiner, IntelliJ keymap).
+Inspired by [Nikita Voloboev's](https://github.com/nikitavoloboev/dotfiles).
 
-# Warning
+## Install
 
-- Installing my dotfiles will erase your vscode settings, keybindings and snippets !
+    git clone https://github.com/tpucci/dotfiles.git ~/.dotfiles && ~/.dotfiles/install.sh
 
-# Install
-
-- Clone this repo and run the ./install script
+`install.sh` symlinks every config and installs the CLI tools the shell needs (Homebrew required).
+Existing files are moved to `<file>.bak`. Secrets go in `zsh/private.zsh` (git-ignored).
